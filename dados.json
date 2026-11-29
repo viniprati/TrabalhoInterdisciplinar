@@ -1,0 +1,16 @@
+{
+  "atletas": [
+    { "cpf": "111.111.111-11", "nome": "CARLOS EDUARDO SILVA", "dataNasc": "15/03/1988", "modalidade": "MARATONA", "comorbidades": "Nenhuma", "tipoSanguineo": "O+", "contato": "(27)99111-1111", "contatoEmergencia": "(27)99111-0000" },
+    { "cpf": "222.222.222-22", "nome": "MARIANA COSTA LIMA", "dataNasc": "02/09/1992", "modalidade": "MARATONA", "comorbidades": "Asma leve", "tipoSanguineo": "A+", "contato": "(27)99222-2222", "contatoEmergencia": "" },
+    { "cpf": "333.333.333-33", "nome": "ROBERTO ALVES PINTO", "dataNasc": "27/11/1979", "modalidade": "MARATONA", "comorbidades": "Nenhuma", "tipoSanguineo": "B-", "contato": "(27)99333-3333", "contatoEmergencia": "(27)99333-0000" },
+    { "cpf": "444.444.444-44", "nome": "JULIANA ROCHA MENDES", "dataNasc": "08/06/1995", "modalidade": "TRAIL RUNNING", "comorbidades": "Nenhuma", "tipoSanguineo": "AB+", "contato": "(27)99444-4444", "contatoEmergencia": "(27)99444-0000" },
+    { "cpf": "555.555.555-55", "nome": "PEDRO HENRIQUE SOUZA", "dataNasc": "21/01/1990", "modalidade": "TRAIL RUNNING", "comorbidades": "Hipertensão controlada", "tipoSanguineo": "O-", "contato": "(27)99555-5555", "contatoEmergencia": "" },
+    { "cpf": "666.666.666-66", "nome": "FERNANDA GOMES RIBEIRO", "dataNasc": "30/04/1986", "modalidade": "TRAIL RUNNING", "comorbidades": "Nenhuma", "tipoSanguineo": "A-", "contato": "(27)99666-6666", "contatoEmergencia": "(27)99666-0000" }
+  ],
+  "competicoes": [
+    { "tipo": "MARATONA", "nome": "MARATONA DE VITÓRIA", "dataHora": "14/12/2026 06:30", "local": "VITÓRIA - ES", "distanciaKm": 42, "percurso": "Orla de Camburi até a Praia do Canto", "limiteParticipantes": 100, "valorInscricao": 150, "situacao": "ABERTA", "lstAtletas": ["111.111.111-11", "222.222.222-22"] },
+    { "tipo": "MARATONA", "nome": "MEIA MARATONA DE SANTA TERESA", "dataHora": "10/01/2027 07:00", "local": "SANTA TERESA - ES", "distanciaKm": 21, "percurso": "Centro histórico e avenida principal", "limiteParticipantes": 2, "valorInscricao": 90, "situacao": "ABERTA", "lstAtletas": ["333.333.333-33"] },
+    { "tipo": "TRAIL RUNNING", "nome": "TRAIL DA PEDRA AZUL", "dataHora": "20/02/2027 06:00", "local": "DOMINGOS MARTINS - ES", "distanciaKm": 25, "percurso": "Trilha da Pedra Azul até o mirante", "limiteParticipantes": 50, "valorInscricao": 180, "situacao": "ABERTA", "lstAtletas": ["444.444.444-44", "555.555.555-55"], "intensidade": 4, "provaRegularidade": false, "pontoDeChecagem": "Cachoeira;Mirante;Pico", "diferencaAltitudeM": 900 },
+    { "tipo": "TRAIL RUNNING", "nome": "TRAIL REGULARIDADE MATA ATLÂNTICA", "dataHora": "15/03/2027 07:30", "local": "SANTA LEOPOLDINA - ES", "distanciaKm": 12, "percurso": "Circuito fechado na mata", "limiteParticipantes": 30, "valorInscricao": 120, "situacao": "ADIADA", "lstAtletas": ["666.666.666-66"], "intensidade": 2, "provaRegularidade": true, "pontoDeChecagem": "Ponte;Rio;Chegada", "diferencaAltitudeM": 300 }
+  ]
+}
