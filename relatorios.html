@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscrições</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body><!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Corridas</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body data-pagina="relatorios">
+    <!-- Menu lateral -->
+    <aside class="menu-lateral">
+        <a class="marca" href="index.html">
+            <span class="logo-icone icone icone-corrida" aria-hidden="true"></span>
+            <span>Gestão de
+                <br> Corridas<span class="ponto">.</span><small>ORGANIZE. CONECTE.
+                    <br>SUPERE.
+                </small>
+            </span>
+        </a>
+        <p class="menu-legenda">PRINCIPAL</p>
+        <nav aria-label="Navegação principal">
+            <ul class="menu">
+                <li>
+                    <a href="index.html" data-pagina="inicio">
+                        <span class="icone icone-grid" aria-hidden="true"></span>Visão Geral
+                    </a>
+                </li>
+                <li>
+                    <a href="atletas.html" data-pagina="atletas">
+                        <span class="icone icone-atletas" aria-hidden="true"></span>Atletas
+                    </a>
+                </li>
+                <li>
+                    <a href="competicoes.html" data-pagina="competicoes">
+                        <span class="icone icone-trofeu" aria-hidden="true"></span>Competições
+                    </a>
+                </li>
+                <li>
+                    <a href="relatorios.html" data-pagina="relatorios" aria-current="page">
+                        <span class="icone icone-grafico" aria-hidden="true"></span>Relatórios
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+    <div class="area-principal">
+        <!-- Cabeçalho -->
+        <header class="cabecalho">
+            <p>Painel administrativo <span>/</span> <strong id="pagina-atual">Relatórios</strong></p>
+            <time id="data-atual"></time>
+        </header>
+
+        <!-- Conteúdo da página -->
+        <main>
+            <p id="mensagem" role="status" hidden></p>
+            <section id="relatorios" aria-labelledby="titulo-relatorios">
+                <div class="topo">
+                    <div>
+                        <p class="sobretitulo">GESTÃO DE CORRIDAS</p>
+                        <h1 id="titulo-relatorios">Relatórios</h1>
+                        <p>Consulte as competições, os atletas e a ocupação de vagas.</p>
+                    </div>
+                </div>
+                <label class="seletor-relatorio">Competição
+                    <select id="competicao-relatorio">
+                        <option value="">Selecione uma opção</option>
+                        <option value="geral">Geral</option>
+                    </select>
+                </label>
+                <div id="conteudo-relatorio" aria-live="polite"></div>
+            </section>
+        </main>
+
+
+        <!-- Rodapé -->
+        <footer>© 2026 Gestão de Corridas. Cada passo conta.</footer>
+    </div>
+    <script type="module" src="js/index.js"></script>
+</body>
+
+</html>
+
+    <main>
+        <h1>Inscrições</h1>
+        <p>
+            <a href="nova-inscricao.html">Nova inscrição</a>
+            <a href="pagamentos-pendentes.html">Pagamentos pendentes</a>
+            <a href="lista-de-espera.html">Lista de espera</a>
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Atleta</th>
+                    <th scope="col">Número</th>
+                    <th scope="col">Situação</th>
+                    <th scope="col">Pagamento</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <p><a href="index.html">Voltar para competições</a></p>
+    </main>
+</body>
+</html>

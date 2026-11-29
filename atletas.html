@@ -1,38 +1,182 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atletas</title>
+    <title>Gestão de Corridas</title>
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
-    <nav>
-        <a href="index.html">Competições</a>
-        <a href="atletas.html">Atletas</a>
-        <a href="inscricoes.html">Inscrições</a>
-    </nav>
-    <main>
-        <h1>Atletas</h1>
-        <p><a href="cadastrar-atleta.html">Cadastrar atleta</a></p>
 
-        <p>
-            <label for="busca-atleta">Buscar por nome ou CPF</label>
-            <input type="search" id="busca-atleta" name="busca">
-        </p>
+<body data-pagina="atletas">
+    <!-- Menu lateral -->
+    <aside class="menu-lateral">
+        <a class="marca" href="index.html">
+            <span class="logo-icone icone icone-corrida" aria-hidden="true"></span>
+            <span>Gestão de
+                <br> Corridas<span class="ponto">.</span><small>ORGANIZE. CONECTE.
+                    <br>SUPERE.
+                </small>
+            </span>
+        </a>
+        <p class="menu-legenda">PRINCIPAL</p>
+        <nav aria-label="Navegação principal">
+            <ul class="menu">
+                <li>
+                    <a href="index.html" data-pagina="inicio">
+                        <span class="icone icone-grid" aria-hidden="true"></span>Visão Geral
+                    </a>
+                </li>
+                <li>
+                    <a href="atletas.html" data-pagina="atletas" aria-current="page">
+                        <span class="icone icone-atletas" aria-hidden="true"></span>Atletas
+                    </a>
+                </li>
+                <li>
+                    <a href="competicoes.html" data-pagina="competicoes">
+                        <span class="icone icone-trofeu" aria-hidden="true"></span>Competições
+                    </a>
+                </li>
+                <li>
+                    <a href="relatorios.html" data-pagina="relatorios">
+                        <span class="icone icone-grafico" aria-hidden="true"></span>Relatórios
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+    <div class="area-principal">
+        <!-- Cabeçalho -->
+        <header class="cabecalho">
+            <p>Painel administrativo <span>/</span> <strong id="pagina-atual">Atletas</strong></p>
+            <time id="data-atual"></time>
+        </header>
 
-        <table>
-            <thead>
-                <tr>
-                    <th scope="col">Nome</th>
-                    <th scope="col">CPF</th>
-                    <th scope="col">Modalidade</th>
-                    <th scope="col">Cidade</th>
-                </tr>
-            </thead>
-            <tbody></tbody>
-        </table>
-    </main>
+        <!-- Conteúdo da página -->
+        <main>
+            <p id="mensagem" role="status" hidden></p>
+            <section id="atletas" aria-labelledby="titulo-atletas">
+                <div class="topo">
+                    <div>
+                        <p class="sobretitulo">GESTÃO DE CORRIDAS</p>
+                        <h1 id="titulo-atletas">Atletas</h1>
+                        <p>Conheça quem faz parte de cada linha de largada.</p>
+                    </div>
+                    <button type="button" data-acao="novoAtleta" disabled>
+                        <span aria-hidden="true">＋</span> Novo atleta
+                    </button>
+                </div>
+                <div class="painel">
+                    <div class="filtros">
+                        <label class="busca">
+                            <span class="sr-only">Buscar por nome ou CPF</span>
+                            <span class="icone icone-busca" aria-hidden="true"></span>
+                            <input id="busca-atleta" type="search" placeholder="Buscar por Nome ou CPF">
+                        </label>
+                        <label>
+                            <span class="sr-only">Modalidade do atleta</span>
+                            <select id="modalidade-atleta">
+                                <option value="">Todas</option>
+                                <option>Maratona</option>
+                                <option value="Trail running">Trail Running</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span class="sr-only">Competição do atleta</span>
+                            <select id="competicao-atleta">
+                                <option value="">Todas as competições</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="tabela">
+                        <table>
+                            <caption class="sr-only">Atletas cadastrados</caption>
+                            <thead>
+                                <tr>
+                                    <th>ATLETA / CPF</th>
+                                    <th>NASCIMENTO</th>
+                                    <th>MODALIDADE</th>
+                                    <th>TIPO SANGUÍNEO</th>
+                                    <th>CONTATO</th>
+                                    <th>AÇÕES</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lista-atletas"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Formulário do atleta -->
+        <dialog id="dialog-atleta" aria-labelledby="titulo-form-atleta">
+            <form id="form-atleta" novalidate>
+                <div class="topo-dialog">
+                    <h2 id="titulo-form-atleta">Novo atleta</h2>
+                    <button class="fechar" type="button" data-fechar aria-label="Fechar formulário">×</button>
+                </div>
+                <div class="campos">
+                    <label>Nome completo
+                        <input type="text" name="nome" required maxlength="100" autocomplete="name">
+                    </label>
+                    <label>CPF
+                        <input type="text" name="cpf" required inputmode="numeric" pattern="[0-9]{11}" maxlength="11"
+                            placeholder="11 números">
+                    </label>
+                    <label>Data de nascimento
+                        <input name="dataNascimento" type="date" required>
+                    </label>
+                    <label>Modalidade
+                        <select name="modalidade" required>
+                            <option value="">Selecione</option>
+                            <option>Maratona</option>
+                            <option>Trail running</option>
+                        </select>
+                    </label>
+                    <label>Tipo sanguíneo
+                        <select name="tipoSanguineo" required>
+                            <option value="">Selecione</option>
+                            <option>A+</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>B-</option>
+                            <option>AB+</option>
+                            <option>AB-</option>
+                            <option>O+</option>
+                            <option>O-</option>
+                        </select>
+                    </label>
+                    <label>Contato
+                        <input name="contato" type="tel" required maxlength="40" autocomplete="tel">
+                    </label>
+                    <label>Comorbidades
+                        <input type="text" name="comorbidades" required maxlength="200"
+                            placeholder="Informe ou escreva Não possui">
+                    </label>
+                    <label>Contato de emergência (opcional)
+                        <input name="contatoEmergencia" type="tel" maxlength="60">
+                    </label>
+                </div>
+                <div class="rodape-dialog">
+                    <button class="secundario" type="button" data-fechar>Cancelar</button>
+                    <button type="submit">Salvar atleta</button>
+                </div>
+            </form>
+        </dialog>
+
+        <!-- Consulta do atleta -->
+        <dialog id="dialog-consulta" aria-labelledby="titulo-consulta">
+            <div class="topo-dialog">
+                <h2 id="titulo-consulta">Dados do cadastro</h2>
+                <button class="fechar" type="button" data-fechar aria-label="Fechar consulta">×</button>
+            </div>
+            <dl id="consulta"></dl>
+        </dialog>
+        <!-- Rodapé -->
+        <footer>© 2026 Gestão de Corridas. Cada passo conta.</footer>
+    </div>
+    <script type="module" src="js/index.js"></script>
 </body>
+
 </html>

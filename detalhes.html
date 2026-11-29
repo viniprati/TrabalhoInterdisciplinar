@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes da competição</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body data-pagina="detalhes">
+
+    <!-- Menu lateral -->
+    <aside class="menu-lateral">
+
+        <a class="marca" href="index.html">
+            <span class="logo-icone icone icone-corrida" aria-hidden="true"></span>
+
+            <span>
+                Gestão de<br>
+                Corridas<span class="ponto">.</span>
+
+                <small>
+                    ORGANIZE. CONECTE.<br>
+                    SUPERE.
+                </small>
+            </span>
+        </a>
+
+        <p class="menu-legenda">PRINCIPAL</p>
+
+        <nav aria-label="Navegação principal">
+            <ul class="menu">
+
+                <li>
+                    <a href="index.html" data-pagina="inicio">
+                        <span class="icone icone-grid" aria-hidden="true"></span>
+                        Visão Geral
+                    </a>
+                </li>
+
+                <li>
+                    <a href="atletas.html" data-pagina="atletas">
+                        <span class="icone icone-atletas" aria-hidden="true"></span>
+                        Atletas
+                    </a>
+                </li>
+
+                <li>
+                    <a href="competicoes.html" data-pagina="competicoes" aria-current="page">
+                        <span class="icone icone-trofeu" aria-hidden="true"></span>
+                        Competições
+                    </a>
+                </li>
+
+                <li>
+                    <a href="relatorios.html" data-pagina="relatorios">
+                        <span class="icone icone-grafico" aria-hidden="true"></span>
+                        Relatórios
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+    </aside>
+
+    <div class="area-principal">
+
+        <!-- Cabeçalho -->
+        <header class="cabecalho">
+
+            <p>
+                Painel administrativo
+                <span>/</span>
+                <strong id="pagina-atual">Competições</strong>
+            </p>
+
+            <time id="data-atual"></time>
+
+        </header>
+
+        <!-- Detalhes da competição -->
+        <main>
+
+            <p id="mensagem" role="status" hidden></p>
+
+            <section id="detalhes" aria-labelledby="titulo-detalhes">
+
+                <a class="voltar" href="competicoes.html">
+                    ← Competições
+                </a>
+
+                <div id="cabecalho-detalhes"></div>
+
+                <div class="bloco" id="dados-detalhes"></div>
+
+            </section>
+
+        </main>
+
+        <!-- Formulário de edição -->
+        <dialog id="dialog-competicao" aria-labelledby="titulo-form-competicao">
+
+            <form id="form-competicao" novalidate>
+
+                <div class="topo-dialog">
+
+                    <h2 id="titulo-form-competicao">Editar competição</h2>
+
+                    <button type="button" class="fechar" data-fechar aria-label="Fechar formulário">
+                        ×
+                    </button>
+
+                </div>
+
+                <div class="campos">
+
+                    <label>
+                        Nome da prova
+                        <input type="text" name="nome" required maxlength="100">
+                    </label>
+
+                    <label>
+                        Modalidade
+                        <select name="modalidade" required>
+                            <option>Maratona</option>
+                            <option value="Trail running">Trail Running</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Data e hora
+                        <input type="datetime-local" name="dataHora" required>
+                    </label>
+
+                    <label>
+                        Local
+                        <input type="text" name="local" required maxlength="150">
+                    </label>
+
+                    <label>
+                        Distância (km)
+                        <input type="number" name="distanciaKm" min="0.1" step="0.1" required>
+                    </label>
+
+                    <label>
+                        Limite de participantes
+                        <input type="number" name="limiteParticipantes" min="1" max="100000" step="1" required>
+                    </label>
+
+                    <label>
+                        Valor da inscrição (R$)
+                        <input type="number" name="valorInscricao" min="0" step="0.01" value="0" required>
+                    </label>
+
+                    <div id="campos-trail" class="campos-trail" hidden>
+
+                        <label>
+                            Intensidade
+                            <select name="intensidade" disabled>
+                                <option>1</option>
+                                <option>2</option>
+                                <option>3</option>
+                                <option>4</option>
+                                <option>5</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Diferença de altitude (m)
+                            <input type="number" name="diferencaAltitudeM" min="0" step="0.1"
+                                value="0" required disabled>
+                        </label>
+
+                        <label class="checkbox">
+                            <input type="checkbox" name="provaRegularidade" disabled>
+                            Prova de regularidade
+                        </label>
+
+                        <div class="inteiro pontos">
+
+                            <h3>Pontos de checagem</h3>
+
+                            <div id="lista-pontos"></div>
+
+                            <button type="button" class="secundario" data-acao="adicionarPonto">
+                                ＋ Adicionar ponto
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <label id="editar-situacao" hidden>
+                        Situação
+                        <select name="situacao">
+                            <option value="Agendada">Aberta</option>
+                            <option>Adiada</option>
+                            <option>Cancelada</option>
+                            <option>Concluída</option>
+                        </select>
+                    </label>
+
+                </div>
+
+                <div class="rodape-dialog">
+
+                    <button type="button" class="secundario" data-fechar>
+                        Cancelar
+                    </button>
+
+                    <button type="submit">
+                        Salvar competição
+                    </button>
+
+                </div>
+
+            </form>
+
+        </dialog>
+
+        <!-- Rodapé -->
+        <footer>
+            © 2026 Gestão de Corridas. Cada passo conta.
+        </footer>
+
+    </div>
+
+    <script type="module" src="js/index.js"></script>
+
+</body>
+
+</html>
