@@ -29,6 +29,10 @@ export class TrailRunning extends Competicao {
         return this.#provaRegularidade;
     }
 
+    set provaRegularidade(regularidade) {
+        if (typeof regularidade === "boolean") this.#provaRegularidade = regularidade;
+    }
+
     get pontoDeChecagem() {
         return this.#pontoDeChecagem;
     }
@@ -42,20 +46,15 @@ export class TrailRunning extends Competicao {
         return this.#diferencaAltitudeM;
     }
 
+    set diferencaAltitudeM(altitude) {
+        if (Number.isFinite(altitude) && altitude >= 0) this.#diferencaAltitudeM = altitude;
+    }
+
     obterModalidade() {
         return "TRAIL RUNNING";
     }
 
-    toString() {
-        return super.toString() + "\n" +
-            `Intensidade (1 a 5): ${this.#intensidade}\n` +
-            `Prova de Regularidade: ${this.#provaRegularidade ? "Sim" : "Não"}\n` +
-            `Pontos de Checagem: ${this.#pontoDeChecagem == "" ? "nenhum" : this.#pontoDeChecagem}\n` +
-            `Diferença de Altitude: ${this.#diferencaAltitudeM} m`;
-    }
-
     stringify() {
-        //reaproveita o stringify da superclasse e acrescenta os atributos do trail
         let objCompeticao = JSON.parse(super.stringify());
         objCompeticao.intensidade = this.#intensidade;
         objCompeticao.provaRegularidade = this.#provaRegularidade;

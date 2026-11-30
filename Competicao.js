@@ -54,6 +54,10 @@ export class Competicao {
         return this.#distanciaKm;
     }
 
+    set distanciaKm(distancia) {
+        if (Number.isFinite(distancia) && distancia > 0) this.#distanciaKm = distancia;
+    }
+
     get percurso() {
         return this.#percurso;
     }
@@ -77,8 +81,16 @@ export class Competicao {
         return this.#valorInscricao;
     }
 
+    set valorInscricao(valor) {
+        if (Number.isFinite(valor) && valor >= 0) this.#valorInscricao = valor;
+    }
+
     get situacao() {
         return this.#situacao;
+    }
+
+    set situacao(situacao) {
+        if (["ABERTA", "ADIADA", "CANCELADA", "CONCLUIDA"].includes(situacao)) this.#situacao = situacao;
     }
 
     get quantidadeAtletas() {
@@ -99,71 +111,53 @@ export class Competicao {
         return this.#lstAtletas.length < this.#limiteParticipantes;
     }
 
-    adiar() {
-        this.#situacao = "ADIADA"; //continua cadastrada com a lista de inscritos
-    }
-
-    cancelar() {
-        this.#situacao = "CANCELADA";
-    }
-
     procurarAtleta(cpfAtleta) {
-        /* O parâmetro é uma string com o CPF do atleta.
-           Retorna o objeto Atleta ou undefined se não encontrado. */
-        if (cpfAtleta != undefined && typeof cpfAtleta == "string") {
-            return this.#lstAtletas.find((atleta) => atleta.cpf == cpfAtleta);
-        }
+        const indice = typeof cpfAtleta === "string" ? this.#procurarIndiceAtleta(cpfAtleta) : -1;
+        return this.#lstAtletas[indice];
     }
 
     #procurarIndiceAtleta(atletaPesquisado) {
-        /* O parâmetro pode ser um objeto Atleta ou uma string com o CPF.
-           Retorna o índice do atleta na lista da competição ou -1 se não encontrado. */
-        if (atletaPesquisado instanceof Atleta) {
-            return this.#lstAtletas.indexOf(atletaPesquisado);
-        } else if (typeof atletaPesquisado == "string") {
-            return this.#lstAtletas.findIndex(atleta => atleta.cpf == atletaPesquisado);
+        let indice = -1;
+        for (let i = 0; i < this.#lstAtletas.length; i++) {
+            const atleta = this.#lstAtletas[i];
+            if (atletaPesquisado instanceof Atleta && atleta === atletaPesquisado) {
+                indice = i;
+                break;
+            } else if (typeof atletaPesquisado === "string" && atleta.cpf == atletaPesquisado) {
+                indice = i;
+                break;
+            }
         }
-        return -1;
+        return indice;
     }
 
     incluirAtleta(novoAtleta) {
-        if (novoAtleta != undefined && novoAtleta instanceof Atleta) {
-            if (this.#procurarIndiceAtleta(novoAtleta) == -1 && this.temVagaDisponivel()) {
-                this.#lstAtletas.push(novoAtleta);
-                return true;
-            }
+        let incluido = false;
+        if (novoAtleta instanceof Atleta && this.#procurarIndiceAtleta(novoAtleta) === -1 && this.temVagaDisponivel()) {
+            this.#lstAtletas.push(novoAtleta);
+            incluido = true;
         }
-        return false;
+        return incluido;
     }
 
     excluirAtleta(atleta) {
-        if (atleta != undefined && atleta instanceof Atleta) {
-            let indAtleta = this.#procurarIndiceAtleta(atleta);
-            if (indAtleta != -1) {
-                this.#lstAtletas.splice(indAtleta, 1);
-                return true;
+        let excluido = false;
+        if (atleta instanceof Atleta) {
+            const indice = this.#procurarIndiceAtleta(atleta);
+            if (indice !== -1) {
+                this.#lstAtletas.splice(indice, 1);
+                excluido = true;
             }
         }
-        return false;
-    }
-
-    toString() {
-        let strCompeticao = `Competição: ${this.#nome}\n` +
-            `Modalidade: ${this.obterModalidade()}\n` +
-            `Data e Hora: ${this.#dataHora}\n` +
-            `Local: ${this.#local}\n` +
-            `Distância: ${this.#distanciaKm} km\n` +
-            `Percurso: ${this.#percurso}\n` +
-            `Vagas: ${this.quantidadeAtletas}/${this.#limiteParticipantes}\n` +
-            `Valor da Inscrição: R$ ${this.#valorInscricao.toFixed(2)}\n` +
-            `Situação: ${this.#situacao}\n` +
-            `Atletas Inscritos:`;
-        this.#lstAtletas.forEach(atleta => strCompeticao += `\n - ${atleta.nome}`);
-        return strCompeticao;
+        return excluido;
     }
 
     stringify() {
         //guarda apenas o CPF dos atletas; a associação é refeita ao carregar
+        const cpfs = [];
+        for (const atleta of this.#lstAtletas) {
+            cpfs.push(atleta.cpf);
+        }
         return JSON.stringify({
             tipo: this.obterModalidade(),
             nome: this.#nome,
@@ -174,7 +168,7 @@ export class Competicao {
             limiteParticipantes: this.#limiteParticipantes,
             valorInscricao: this.#valorInscricao,
             situacao: this.#situacao,
-            lstAtletas: this.#lstAtletas.map(atleta => atleta.cpf)
+            lstAtletas: cpfs
         });
     }
 }

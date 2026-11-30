@@ -24,22 +24,22 @@
         <nav aria-label="Navegação principal">
             <ul class="menu">
                 <li>
-                    <a href="index.html" data-pagina="inicio">
+                    <a href="index.html">
                         <span class="icone icone-grid" aria-hidden="true"></span>Visão Geral
                     </a>
                 </li>
                 <li>
-                    <a href="atletas.html" data-pagina="atletas">
+                    <a href="atletas.html">
                         <span class="icone icone-atletas" aria-hidden="true"></span>Atletas
                     </a>
                 </li>
                 <li>
-                    <a href="competicoes.html" data-pagina="competicoes" aria-current="page">
+                    <a href="competicoes.html" aria-current="page">
                         <span class="icone icone-trofeu" aria-hidden="true"></span>Competições
                     </a>
                 </li>
                 <li>
-                    <a href="relatorios.html" data-pagina="relatorios">
+                    <a href="relatorios.html">
                         <span class="icone icone-grafico" aria-hidden="true"></span>Relatórios
                     </a>
                 </li>
@@ -100,7 +100,7 @@
 
         <!-- Formulário da competição -->
         <dialog id="dialog-competicao" aria-labelledby="titulo-form-competicao">
-            <form id="form-competicao" novalidate>
+            <form id="form-competicao">
                 <div class="topo-dialog">
                     <h2 id="titulo-form-competicao">Nova competição</h2>
                     <button class="fechar" type="button" data-fechar aria-label="Fechar formulário">×</button>
@@ -121,6 +121,7 @@
                     <label>Local
                         <input type="text" name="local" required maxlength="150">
                     </label>
+                    <label>Percurso <input name="percurso" maxlength="200" required></label>
                     <label>Distância (km)
                         <input name="distanciaKm" type="number" min="0.1" step="0.1" required>
                     </label>

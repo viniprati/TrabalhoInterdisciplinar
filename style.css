@@ -28,16 +28,14 @@ body {
 
 button,
 input,
-select,
-textarea {
+select {
     font: inherit;
 }
 
 button,
 a,
 input,
-select,
-textarea {
+select {
     touch-action: manipulation;
 }
 
@@ -246,12 +244,7 @@ p {
 }
 
 .topo,
-.titulo-painel,
-.titulo-lista,
-.topo-
-/* Formulários */
-
-dialog {
+.titulo-painel {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -310,20 +303,6 @@ dialog {
     letter-spacing: -.8px;
     margin: 14px 0 22px;
     font-weight: 600;
-}
-
-.indicador p {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding-top: 12px;
-    border-top: 1px solid #eff3f7;
-    font-size: 13px;
-}
-
-.indicador p .icone {
-    width: 14px;
-    height: 14px;
 }
 
 /* Painéis e tabelas */
@@ -407,13 +386,6 @@ tbody tr:last-child td {
     border-bottom: 0;
 }
 
-.nome-prova {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    min-width: 220px;
-}
-
 .nome-link {
     font-weight: 600;
     padding: 0;
@@ -443,13 +415,11 @@ tbody tr:last-child td {
     color: var(--secundario);
 }
 
-.caixa-icone.corrida,
 .caixa-icone.trofeu {
     background: #fff6ed;
     color: #f65716;
 }
 
-.caixa-icone.montanha,
 .caixa-icone.check {
     background: #eafbf4;
     color: #00875e;
@@ -504,22 +474,6 @@ tbody tr:last-child td {
 
 .icone-busca {
     --icone-url: url("icones/search.svg");
-}
-
-.icone-editar {
-    --icone-url: url("icones/pencil.svg");
-}
-
-.icone-historico {
-    --icone-url: url("icones/history.svg");
-}
-
-.icone-fechar {
-    --icone-url: url("icones/x.svg");
-}
-
-.icone-montanha {
-    --icone-url: url("icones/mountain.svg");
 }
 
 .icone-check {
@@ -598,77 +552,6 @@ tbody tr:last-child td {
     padding: 22px;
 }
 
-.distribuicao > p {
-    margin-top: 5px;
-}
-
-.corpo-distribuicao {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    margin-top: 22px;
-}
-
-.rosca {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    padding: 15px;
-    flex: 0 0 auto;
-}
-
-.rosca > div {
-    background: white;
-    border-radius: 50%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-.rosca strong {
-    font-size: 25px;
-    line-height: 1.3;
-    font-weight: 600;
-}
-
-.rosca span {
-    color: var(--secundario);
-    font-size: 12px;
-}
-
-.legenda {
-    flex: 1;
-}
-
-.legenda p {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    font-size: 14px;
-    margin: 15px 0;
-}
-
-.legenda p span {
-    flex: 1;
-}
-
-.legenda p:last-child span {
-    color: #c9653a;
-}
-
-.legenda strong {
-    color: var(--azul);
-    font-weight: 600;
-}
-
-.legenda small {
-    min-width: 34px;
-    font-size: 12px;
-    text-align: right;
-}
-
 /* Filtros e campos */
 
 .filtros {
@@ -687,8 +570,7 @@ label {
 }
 
 input,
-select,
-textarea {
+select {
     width: 100%;
     min-width: 0;
     font: inherit;
@@ -700,17 +582,12 @@ textarea {
     min-height: 48px;
 }
 
-input::placeholder,
-textarea::placeholder {
+input::placeholder {
     color: #9aa9ba;
 }
 
 input:read-only {
     background: var(--fundo);
-}
-
-textarea {
-    resize: vertical;
 }
 
 .busca {
@@ -744,32 +621,6 @@ textarea {
     gap: 14px;
 }
 
-.icone-botao {
-    color: #4c637d;
-    background: transparent;
-    padding: 5px;
-    border: 0;
-    border-radius: 5px;
-    font-weight: 400;
-}
-
-.icone-botao:hover {
-    background: #f1f5fa;
-}
-
-.icone-botao.excluir {
-    color: #df001c;
-}
-
-.icone-botao.consulta {
-    color: #1b39d8;
-}
-
-.icone-botao .icone {
-    width: 18px;
-    height: 18px;
-}
-
 .secundario {
     background: white;
     color: var(--azul);
@@ -779,16 +630,6 @@ textarea {
 
 .secundario:hover {
     background: #f7f9fb;
-}
-
-.link-botao {
-    background: transparent;
-    color: var(--destaque-escuro);
-    padding: 4px;
-}
-
-.link-botao:hover {
-    background: #fff0e8;
 }
 
 .vazio {
@@ -808,44 +649,6 @@ textarea {
     padding: 80px 24px;
     text-align: center;
     min-height: 330px;
-}
-
-.relatorio-vazio .caixa-icone {
-    width: 60px;
-    height: 60px;
-    margin-bottom: 22px;
-}
-
-.relatorio-vazio h2 {
-    font-size: 21px;
-    margin-bottom: 14px;
-}
-
-.relatorio-indicadores {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.metrica strong {
-    font-size: 26px;
-    margin: 12px 0 0;
-}
-
-.metrica p {
-    border: 0;
-    padding: 0;
-    font-size: 15px;
-}
-
-.relatorio-especifico {
-    padding: 26px;
-}
-
-.relatorio-especifico h2 {
-    font-size: 20px;
-}
-
-.titulo-lista {
-    margin-bottom: 26px;
 }
 
 .ficha-relatorio {
@@ -890,11 +693,6 @@ dd {
     display: inline-block;
     margin-bottom: 20px;
     color: var(--secundario);
-}
-
-.etiqueta {
-    color: var(--destaque-escuro);
-    font-size: 13px;
 }
 
 dialog {
@@ -989,17 +787,8 @@ dialog::backdrop {
     justify-content: flex-end;
 }
 
-#dialog-vinculo,
 #dialog-consulta {
     max-width: 650px;
-}
-
-#form-vinculo > p {
-    margin-bottom: 15px;
-}
-
-#aviso-vinculo {
-    margin-top: 14px;
 }
 
 /* Mensagens */
@@ -1131,17 +920,12 @@ footer {
     }
 
     input,
-    select,
-    textarea {
+    select {
         min-height: 55px;
     }
 
     button {
         padding: 14px 20px;
-    }
-
-    .icone-botao {
-        padding: 5px;
     }
 
     .fechar {
@@ -1175,16 +959,8 @@ footer {
         font-size: 14px;
     }
 
-    .indicador p {
-        font-size: 11px;
-    }
-
     .distribuicoes {
         grid-template-columns: 1fr;
-    }
-
-    .relatorio-indicadores {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .ficha-relatorio {
@@ -1285,10 +1061,6 @@ footer {
         margin: 6px 0 14px;
     }
 
-    .indicador p {
-        font-size: 12px;
-    }
-
     .titulo-painel {
         padding: 18px;
         gap: 12px;
@@ -1319,39 +1091,12 @@ footer {
         flex-wrap: wrap;
     }
 
-    .corpo-distribuicao {
-        gap: 18px;
-    }
-
-    .rosca {
-        width: 100px;
-        height: 100px;
-        padding: 12px;
-    }
-
     .distribuicao {
         padding: 18px;
     }
 
-    .legenda p {
-        font-size: 12px;
-        gap: 9px;
-    }
-
     .relatorio-vazio {
         padding: 40px 20px;
-    }
-
-    .relatorio-vazio br {
-        display: none;
-    }
-
-    .relatorio-indicadores {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .relatorio-especifico {
-        padding: 20px;
     }
 
     .ficha-relatorio {
@@ -1372,8 +1117,7 @@ footer {
     }
 
     input,
-    select,
-    textarea {
+    select {
         font-size: 16px;
     }
 

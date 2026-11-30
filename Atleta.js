@@ -73,7 +73,7 @@ export class Atleta {
     }
 
     set contato(_contato) {
-        if (_contato.length == 14) //formato (XX)XXXXX-XXXX
+        if (_contato.trim() && _contato.length <= 40)
             this.#contato = _contato;
     }
 
@@ -82,24 +82,13 @@ export class Atleta {
     }
 
     set contatoEmergencia(_contatoEmergencia) {
-        if (_contatoEmergencia == "" || _contatoEmergencia.length == 14)
+        if (_contatoEmergencia.length <= 60)
             this.#contatoEmergencia = _contatoEmergencia;
     }
 
     praticaModalidade(modalidade) {
         /* Retorna true se a modalidade informada é a que o atleta pratica. */
         return this.#modalidade == modalidade.toUpperCase();
-    }
-
-    toString() {
-        return `CPF: ${this.#cpf}\n` +
-            `Nome: ${this.#nome}\n` +
-            `Data de Nascimento: ${this.#dataNasc}\n` +
-            `Modalidade: ${this.#modalidade}\n` +
-            `Comorbidades: ${this.#comorbidades}\n` +
-            `Tipo Sanguíneo: ${this.#tipoSanguineo}\n` +
-            `Contato: ${this.#contato}\n` +
-            `Contato de Emergência: ${this.#contatoEmergencia == "" ? "não informado" : this.#contatoEmergencia}`;
     }
 
     stringify() {

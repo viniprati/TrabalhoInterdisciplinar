@@ -35,28 +35,28 @@
             <ul class="menu">
 
                 <li>
-                    <a href="index.html" data-pagina="inicio">
+                    <a href="index.html">
                         <span class="icone icone-grid" aria-hidden="true"></span>
                         Visão Geral
                     </a>
                 </li>
 
                 <li>
-                    <a href="atletas.html" data-pagina="atletas">
+                    <a href="atletas.html">
                         <span class="icone icone-atletas" aria-hidden="true"></span>
                         Atletas
                     </a>
                 </li>
 
                 <li>
-                    <a href="competicoes.html" data-pagina="competicoes" aria-current="page">
+                    <a href="competicoes.html" aria-current="page">
                         <span class="icone icone-trofeu" aria-hidden="true"></span>
                         Competições
                     </a>
                 </li>
 
                 <li>
-                    <a href="relatorios.html" data-pagina="relatorios">
+                    <a href="relatorios.html">
                         <span class="icone icone-grafico" aria-hidden="true"></span>
                         Relatórios
                     </a>
@@ -104,7 +104,7 @@
         <!-- Formulário de edição -->
         <dialog id="dialog-competicao" aria-labelledby="titulo-form-competicao">
 
-            <form id="form-competicao" novalidate>
+            <form id="form-competicao">
 
                 <div class="topo-dialog">
 
@@ -141,6 +141,7 @@
                         <input type="text" name="local" required maxlength="150">
                     </label>
 
+                    <label>Percurso <input name="percurso" maxlength="200" required></label>
                     <label>
                         Distância (km)
                         <input type="number" name="distanciaKm" min="0.1" step="0.1" required>
@@ -220,6 +221,23 @@
 
             </form>
 
+        </dialog>
+
+        <dialog id="dialog-inscricao" aria-labelledby="titulo-inscricao">
+            <form id="form-inscricao">
+                <div class="topo-dialog">
+                    <h2 id="titulo-inscricao">Inscrever atleta</h2>
+                    <button type="button" class="fechar" data-fechar aria-label="Fechar inscrição">×</button>
+                </div>
+                <p id="aviso-inscricao" role="status" hidden></p>
+                <label id="campo-atleta-inscricao">Atleta
+                    <select name="atleta" required></select>
+                </label>
+                <div class="rodape-dialog">
+                    <button type="button" class="secundario" data-fechar>Fechar</button>
+                    <button type="submit" id="confirmar-inscricao">Confirmar inscrição</button>
+                </div>
+            </form>
         </dialog>
 
         <!-- Rodapé -->
