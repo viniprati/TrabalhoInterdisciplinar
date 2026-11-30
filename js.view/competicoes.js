@@ -1,5 +1,5 @@
-import { Maratona } from "../Maratona.js";
-import { TrailRunning } from "../TrailRunning.js";
+import { Maratona } from "../js.model/Maratona.js";
+import { TrailRunning } from "../js.model/TrailRunning.js";
 import { avisar, botao, buscar, dataBR, dataISO, elemento, erroCampo, ficha, nomeModalidade, nomeSituacao, tabela } from "./interface.js";
 
 const situacoes = { Agendada: "ABERTA", Adiada: "ADIADA", Cancelada: "CANCELADA", "Concluída": "CONCLUIDA" };

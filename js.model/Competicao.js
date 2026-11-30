@@ -1,4 +1,4 @@
-import { Atleta } from "./js.model/Atleta.js";
+import { Atleta } from "./Atleta.js";
 
 export class Competicao {
     #nome;

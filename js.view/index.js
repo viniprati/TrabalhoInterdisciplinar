@@ -1,4 +1,4 @@
-import { Controller } from "../Controller.js";
+import { Controller } from "../controller/Controller.js";
 import { iniciarAtletas } from "./atletas.js";
 import { iniciarCompeticoes, iniciarDetalhes, linkDetalhes, listarProvas, prepararFormularioCompeticao } from "./competicoes.js";
 import { adicionarOpcoes, avisar, buscar, dataISO, elemento, ficha, nomeModalidade, tabela } from "./interface.js";
