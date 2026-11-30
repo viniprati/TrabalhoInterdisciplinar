@@ -1,6 +1,6 @@
-import { Atleta } from "./Atleta.js";
-import { Maratona } from "./Maratona.js";
-import { TrailRunning } from "./TrailRunning.js";
+import { Atleta } from "../js.model/Atleta.js";
+import { Maratona } from "../js.model/Maratona.js";
+import { TrailRunning } from "../js.model/TrailRunning.js";
 
 export class Controller {
     #atletas = [];

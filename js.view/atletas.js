@@ -1,4 +1,4 @@
-import { Atleta } from "../Atleta.js";
+import { Atleta } from "../js.model/Atleta.js";
 import { adicionarOpcoes, avisar, botao, buscar, dataBR, dataISO, elemento, erroCampo, ficha, nomeModalidade } from "./interface.js";
 
 export function iniciarAtletas(controller) {
