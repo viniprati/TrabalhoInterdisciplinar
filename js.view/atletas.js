@@ -101,10 +101,11 @@ export function iniciarAtletas(controller) {
             } else {
                 const cpf = campos.cpf.value;
                 let cpfDuplicado = false;
-                for (const atleta of controller.atletas) {
+                const atletas = controller.atletas;
+                for (let i = 0; i < atletas.length && !cpfDuplicado; i++) {
+                    const atleta = atletas[i];
                     if (atleta.cpf.replace(/\D/g, "") === cpf) {
                         cpfDuplicado = true;
-                        break;
                     }
                 }
                 if (cpfDuplicado) {

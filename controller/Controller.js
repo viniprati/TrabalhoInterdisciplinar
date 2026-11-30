@@ -151,10 +151,10 @@ export class Controller {
 
     buscarAtleta(cpf) {
         let encontrado;
-        for (const atleta of this.#atletas) {
+        for (let i = 0; i < this.#atletas.length && encontrado === undefined; i++) {
+            const atleta = this.#atletas[i];
             if (atleta.cpf === cpf) {
                 encontrado = atleta;
-                break;
             }
         }
         return encontrado;
@@ -191,10 +191,11 @@ export class Controller {
         if ((competicao instanceof Maratona || competicao instanceof TrailRunning) &&
             competicao.nome.trim() && !this.buscarCompeticao(competicao.nome)) {
             cadastroValido = true;
-            for (const atleta of competicao.lstAtletas) {
+            const participantes = competicao.lstAtletas;
+            for (let i = 0; i < participantes.length && cadastroValido; i++) {
+                const atleta = participantes[i];
                 if (this.buscarAtleta(atleta.cpf) !== atleta) {
                     cadastroValido = false;
-                    break;
                 }
             }
         }
@@ -209,10 +210,10 @@ export class Controller {
         let encontrada;
         if (typeof nome === "string") {
             const nomeBuscado = nome.trim().toUpperCase();
-            for (const competicao of this.#competicoes) {
+            for (let i = 0; i < this.#competicoes.length && encontrada === undefined; i++) {
+                const competicao = this.#competicoes[i];
                 if (competicao.nome.trim() === nomeBuscado) {
                     encontrada = competicao;
-                    break;
                 }
             }
         }

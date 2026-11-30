@@ -22,11 +22,32 @@ function agrupar(registros, modalidade) {
     return totais;
 }
 
-function distribuicao(titulo, totais) {
+function distribuicao(titulo, descricao, unidade, totais) {
     const bloco = elemento("article", undefined, "painel distribuicao");
-    const lista = elemento("dl");
-    ficha(lista, [["Maratona", String(totais.MARATONA)], ["Trail Running", String(totais["TRAIL RUNNING"])]]);
-    bloco.append(elemento("h2", titulo), lista);
+    const total = totais.MARATONA + totais["TRAIL RUNNING"];
+    const rosca = elemento("div", undefined, "rosca");
+    if (total > 0) {
+        rosca.style.setProperty("--parte-maratona", (totais.MARATONA / total * 100) + "%");
+    }
+
+    const centro = elemento("div", undefined, "centro-rosca");
+    centro.append(elemento("strong", String(total)), elemento("span", unidade));
+    rosca.append(centro);
+
+    const lista = elemento("ul", undefined, "legenda-distribuicao");
+    const percentual = new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 1 });
+    for (const modalidade of ["MARATONA", "TRAIL RUNNING"]) {
+        const quantidade = totais[modalidade];
+        const linha = elemento("li", undefined, modalidade === "MARATONA" ? "maratona" : "trail");
+        const proporcao = total > 0 ? quantidade / total : 0;
+        linha.append(elemento("span", nomeModalidade(modalidade)),
+            elemento("strong", String(quantidade)), elemento("small", percentual.format(proporcao)));
+        lista.append(linha);
+    }
+
+    const corpo = elemento("div", undefined, "corpo-distribuicao");
+    corpo.append(rosca, lista);
+    bloco.append(elemento("h2", titulo), elemento("p", descricao), corpo);
     return bloco;
 }
 
@@ -56,8 +77,10 @@ function iniciarPainel(controller) {
         buscar("#quantidade-proximas").textContent = agenda.length;
         listarProvas(buscar("#proximas"), agenda);
         buscar("#distribuicoes").replaceChildren(
-            distribuicao("Competições por modalidade", agrupar(provas, prova => prova.obterModalidade())),
-            distribuicao("Atletas por modalidade", agrupar(atletas, atleta => atleta.modalidade))
+            distribuicao("Distribuição por modalidade", "Competições cadastradas", "provas",
+                agrupar(provas, prova => prova.obterModalidade())),
+            distribuicao("Distribuição de atletas por modalidade", "Atletas cadastrados", "atletas",
+                agrupar(atletas, atleta => atleta.modalidade))
         );
     }
     prepararFormularioCompeticao(controller, atualizar);

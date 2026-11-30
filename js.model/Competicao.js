@@ -118,14 +118,12 @@ export class Competicao {
 
     #procurarIndiceAtleta(atletaPesquisado) {
         let indice = -1;
-        for (let i = 0; i < this.#lstAtletas.length; i++) {
+        for (let i = 0; i < this.#lstAtletas.length && indice === -1; i++) {
             const atleta = this.#lstAtletas[i];
             if (atletaPesquisado instanceof Atleta && atleta === atletaPesquisado) {
                 indice = i;
-                break;
             } else if (typeof atletaPesquisado === "string" && atleta.cpf == atletaPesquisado) {
                 indice = i;
-                break;
             }
         }
         return indice;

@@ -15,6 +15,7 @@ export function listarProvas(destino, provas, abrirEdicao) {
     const linhas = [];
     const tituloVagas = abrirEdicao ? "Inscritos / vagas" : "Vagas ocupadas";
     const titulos = ["Competição", "Modalidade", "Data", tituloVagas, "Status"];
+    const formatoData = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
     if (abrirEdicao) {
         titulos.push("Ações");
     }
@@ -22,7 +23,12 @@ export function listarProvas(destino, provas, abrirEdicao) {
         const nome = elemento("div");
         const trilha = prova instanceof TrailRunning;
         const distancia = prova.distanciaKm.toLocaleString("pt-BR") + " km";
+        const icone = elemento("span", undefined, "caixa-icone " + (trilha ? "montanha" : "corrida"));
+        icone.setAttribute("aria-hidden", "true");
+        icone.append(elemento("span", undefined, "icone " + (trilha ? "icone-montanha" : "icone-corrida")));
+        const identificacao = elemento("div", undefined, "nome-prova");
         nome.append(linkDetalhes(prova), elemento("small", abrirEdicao ? distancia : prova.local));
+        identificacao.append(icone, nome);
         const modalidade = elemento("span", nomeModalidade(prova.obterModalidade()), "modalidade " + (trilha ? "trail" : "maratona"));
         const status = elemento("span", nomeSituacao(prova.situacao), "status " + (prova.situacao === "ABERTA" ? "aberta" : "outra"));
         const vagas = elemento("div", prova.quantidadeAtletas + " / " + prova.limiteParticipantes);
@@ -33,7 +39,14 @@ export function listarProvas(destino, provas, abrirEdicao) {
             barra.append(preenchimento);
             vagas.append(barra);
         }
-        const valores = [nome, modalidade, prova.dataHora, vagas, status];
+        let dataExibida = prova.dataHora;
+        if (!abrirEdicao) {
+            const data = new Date(dataISO(prova.dataHora.split(" ")[0]) + "T00:00:00");
+            if (!Number.isNaN(data.getTime())) {
+                dataExibida = formatoData.format(data).replace(".", "");
+            }
+        }
+        const valores = [identificacao, modalidade, dataExibida, vagas, status];
         if (abrirEdicao) {
             valores.push(botao("Editar", () => abrirEdicao(prova)));
         }
@@ -126,11 +139,12 @@ export function prepararFormularioCompeticao(controller, atualizar) {
             const pontos = [];
             let pontoInvalido;
             if (trail) {
-                for (const campo of listaPontos.querySelectorAll("input")) {
+                const camposPontos = listaPontos.querySelectorAll("input");
+                for (let i = 0; i < camposPontos.length && pontoInvalido === undefined; i++) {
+                    const campo = camposPontos[i];
                     const ponto = campo.value.trim();
                     if (ponto.includes(";")) {
                         pontoInvalido = campo;
-                        break;
                     } else if (ponto) {
                         pontos.push(ponto);
                     }
