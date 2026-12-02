@@ -3,12 +3,18 @@ import { Maratona } from "../js.model/Maratona.js";
 import { TrailRunning } from "../js.model/TrailRunning.js";
 
 export class Controller {
+    // Armazena os atletas cadastrados no controlador.
     #atletas = [];
+
+    // Armazena as competições cadastradas no controlador.
     #competicoes = [];
 
+    // Inicializa o sistema ao carregar os dados salvos no navegador.
     iniciar() {
+        // Recupera do armazenamento local os dados já cadastrados.
         const salvo = localStorage.getItem("corridas-dados");
 
+        // Se houver dados salvos, reconstrói os objetos; caso contrário, inicia vazio.
         if (salvo !== null) {
             this.#montarObjetos(JSON.parse(salvo));
         } else {
@@ -16,18 +22,22 @@ export class Controller {
             this.#salvar();
         }
 
+        // As competições de exemplo só são criadas uma vez no navegador.
         if (localStorage.getItem("corridas-exemplos-carregados") === null) {
             this.#adicionarCompeticoesDeExemplo();
         }
     }
 
+    // Cria algumas competições de exemplo para facilitar a utilização inicial.
     #adicionarCompeticoesDeExemplo() {
+        // Define o formato usado para mostrar dia, mês e ano.
         const formatador = new Intl.DateTimeFormat("pt-BR", {
             day: "2-digit",
             month: "2-digit",
             year: "numeric"
         });
 
+        // Calcula uma data futura em relação ao dia atual e acrescenta o horário.
         function dataDaProva(dias, hora) {
             const data = new Date();
             data.setDate(data.getDate() + dias);
@@ -49,19 +59,25 @@ export class Controller {
                 8, "Circuito de trilhas do vale", 80, 35, 2, false, "Ponte;Clareira", 180, "CANCELADA")
         ];
 
+        // Inclui cada exemplo somente se ainda não existir uma competição com o mesmo nome.
         for (const prova of exemplos) {
             if (!this.buscarCompeticao(prova.nome)) {
                 this.#competicoes.push(prova);
             }
         }
+
+        // Salva os exemplos e registra que eles já foram carregados.
         this.#salvar();
         localStorage.setItem("corridas-exemplos-carregados", "true");
     }
 
+    // Reconstrói os objetos de atletas e competições a partir dos dados recuperados.
     #montarObjetos(dados) {
+        // Limpa os arrays atuais antes de restaurar as informações salvas.
         this.#atletas = [];
         this.#competicoes = [];
 
+        // Percorre os dados salvos e recria cada atleta como objeto Atleta.
         for (const dadosAtleta of dados.atletas) {
             const atleta = new Atleta(
                 dadosAtleta.cpf,
@@ -76,9 +92,11 @@ export class Controller {
             this.#atletas.push(atleta);
         }
 
+        // Percorre os dados salvos e recria cada competição pelo seu tipo específico.
         for (const dadosCompeticao of dados.competicoes) {
             let competicao;
 
+            // Uma Maratona recebe seus atributos próprios de construção.
             if (dadosCompeticao.tipo === "MARATONA") {
                 competicao = new Maratona(
                     dadosCompeticao.nome,
@@ -91,6 +109,7 @@ export class Controller {
                     dadosCompeticao.situacao
                 );
             } else {
+                // Os demais registros são tratados como TrailRunning.
                 competicao = new TrailRunning(
                     dadosCompeticao.nome,
                     dadosCompeticao.dataHora,
@@ -107,6 +126,7 @@ export class Controller {
                 );
             }
 
+            // Recupera os participantes pelo CPF e adiciona somente atletas existentes.
             for (const cpf of dadosCompeticao.lstAtletas) {
                 const atleta = this.buscarAtleta(cpf);
                 if (atleta) {
@@ -117,12 +137,15 @@ export class Controller {
         }
     }
 
+    // Converte os objetos atuais para dados simples e os salva no localStorage.
     #salvar() {
         const dados = { atletas: [], competicoes: [] };
 
+        // Serializa separadamente cada atleta.
         for (const atleta of this.#atletas) {
             dados.atletas.push(JSON.parse(atleta.stringify()));
         }
+        // Serializa separadamente cada competição e seus participantes.
         for (const competicao of this.#competicoes) {
             dados.competicoes.push(JSON.parse(competicao.stringify()));
         }
@@ -130,16 +153,20 @@ export class Controller {
         localStorage.setItem("corridas-dados", JSON.stringify(dados));
     }
 
+    // Retorna uma cópia da lista de atletas para impedir alteração direta do array interno.
     get atletas() {
         return this.#atletas.slice();
     }
 
+    // Retorna uma cópia da lista de competições para proteger o array interno.
     get competicoes() {
         return this.#competicoes.slice();
     }
 
+    // Cadastra um atleta válido e impede CPF vazio ou já existente.
     cadastrarAtleta(atleta) {
         let cadastrado = false;
+        // Confere o tipo, o CPF não vazio e a ausência de duplicidade.
         if (atleta instanceof Atleta && typeof atleta.cpf === "string" &&
             atleta.cpf.trim() && !this.buscarAtleta(atleta.cpf)) {
             this.#atletas.push(atleta);
@@ -149,6 +176,7 @@ export class Controller {
         return cadastrado;
     }
 
+    // Busca um atleta pelo CPF e retorna o objeto encontrado, ou undefined.
     buscarAtleta(cpf) {
         let encontrado;
         for (let i = 0; i < this.#atletas.length && encontrado === undefined; i++) {
@@ -160,10 +188,12 @@ export class Controller {
         return encontrado;
     }
 
+    // Edita apenas os campos informados de um atleta já cadastrado.
     editarAtleta(cpf, camposParaEditar) {
         const atleta = this.buscarAtleta(cpf);
         let mudou = false;
         if (atleta && camposParaEditar && typeof camposParaEditar === "object") {
+            // Lista os campos permitidos para alteração em um atleta.
             const campos = ["nome", "dataNasc", "modalidade", "comorbidades",
                 "tipoSanguineo", "contato", "contatoEmergencia"];
             mudou = this.#editarCampos(atleta, camposParaEditar, campos);
@@ -174,6 +204,7 @@ export class Controller {
         return mudou;
     }
 
+    // Exclui um atleta e também o remove de todas as competições.
     excluirAtleta(cpf) {
         const atleta = this.buscarAtleta(cpf);
         if (atleta) {
@@ -186,11 +217,13 @@ export class Controller {
         return Boolean(atleta);
     }
 
+    // Cadastra uma competição válida e verifica se todos os participantes existem.
     cadastrarCompeticao(competicao) {
         let cadastroValido = false;
         if ((competicao instanceof Maratona || competicao instanceof TrailRunning) &&
             competicao.nome.trim() && !this.buscarCompeticao(competicao.nome)) {
             cadastroValido = true;
+            // Confere cada participante antes de concluir o cadastro.
             const participantes = competicao.lstAtletas;
             for (let i = 0; i < participantes.length && cadastroValido; i++) {
                 const atleta = participantes[i];
@@ -206,6 +239,7 @@ export class Controller {
         return cadastroValido;
     }
 
+    // Busca uma competição pelo nome, ignorando espaços externos e maiúsculas/minúsculas.
     buscarCompeticao(nome) {
         let encontrada;
         if (typeof nome === "string") {
@@ -220,9 +254,11 @@ export class Controller {
         return encontrada;
     }
 
+    // Edita uma competição após validar o nome e os tipos dos novos valores.
     editarCompeticao(nome, camposParaEditar) {
         const competicao = this.buscarCompeticao(nome);
         let edicaoValida = Boolean(competicao && camposParaEditar && typeof camposParaEditar === "object");
+        // Se o nome estiver sendo alterado, impede nomes vazios ou nomes já usados.
         if (edicaoValida && camposParaEditar.nome !== undefined) {
             const novoNome = camposParaEditar.nome;
             const existente = this.buscarCompeticao(novoNome);
@@ -231,12 +267,14 @@ export class Controller {
             } else if (existente && existente !== competicao) {
                 edicaoValida = false;
             } else {
+                // Copia os campos da edição e substitui o nome pelo novo nome
                 camposParaEditar = { ...camposParaEditar, nome: novoNome.trim() };
             }
         }
 
         let mudou = false;
         if (edicaoValida) {
+            // Separa os campos de texto dos campos numéricos e booleanos.
             const camposTexto = ["nome", "dataHora", "local", "percurso", "situacao"];
             const camposNumericos = ["limiteParticipantes", "distanciaKm", "valorInscricao"];
             let regularidadeMudou = false;
@@ -256,6 +294,7 @@ export class Controller {
         return mudou;
     }
 
+    // Método auxiliar que altera somente campos presentes, válidos e diferentes do atual.
     #editarCampos(registro, camposParaEditar, campos, tipo = "string") {
         let mudou = false;
 
@@ -273,6 +312,7 @@ export class Controller {
         return mudou;
     }
 
+    // Remove uma competição encontrada pelo nome e salva a alteração.
     excluirCompeticao(nome) {
         const competicao = this.buscarCompeticao(nome);
         if (competicao) {
@@ -282,6 +322,7 @@ export class Controller {
         return Boolean(competicao);
     }
 
+    // Inscreve um atleta em uma competição aberta e compatível com sua modalidade.
     incluirParticipante(nome, cpf) {
         const competicao = this.buscarCompeticao(nome);
         const atleta = this.buscarAtleta(cpf);
@@ -296,6 +337,7 @@ export class Controller {
         return incluido;
     }
 
+    // Remove um atleta da competição informada e salva a alteração.
     removerParticipante(nome, cpf) {
         const competicao = this.buscarCompeticao(nome);
         const atleta = this.buscarAtleta(cpf);
