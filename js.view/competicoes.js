@@ -1,6 +1,4 @@
 // Modelos usados para criar e identificar os tipos de competição disponíveis.
-import { Maratona } from "../js.model/Maratona.js";
-import { TrailRunning } from "../js.model/TrailRunning.js";
 // Funções compartilhadas para localizar elementos, criar componentes e apresentar mensagens.
 import { avisar, botao, buscar, dataBR, dataISO, elemento, erroCampo, ficha, nomeModalidade, nomeSituacao, tabela } from "./interface.js";
 
@@ -32,7 +30,7 @@ export function listarProvas(destino, provas, abrirEdicao) {
     for (const prova of provas) {
         // Prepara a identificação visual da competição e verifica se é uma prova de trilha.
         const nome = elemento("div");
-        const trilha = prova instanceof TrailRunning;
+        const trilha = prova.tipo === "TRAIL RUNNING";
         const distancia = prova.distanciaKm.toLocaleString("pt-BR") + " km";
         const icone = elemento("span", undefined, "caixa-icone " + (trilha ? "montanha" : "corrida"));
         icone.setAttribute("aria-hidden", "true");
@@ -42,7 +40,7 @@ export function listarProvas(destino, provas, abrirEdicao) {
         nome.append(linkDetalhes(prova), elemento("small", abrirEdicao ? distancia : prova.local));
         identificacao.append(icone, nome);
         // Exibe o nome da modalidade e aplica a classe visual correspondente.
-        const modalidade = elemento("span", nomeModalidade(prova.obterModalidade()), "modalidade " + (trilha ? "trail" : "maratona"));
+        const modalidade = elemento("span", nomeModalidade(prova.tipo), "modalidade " + (trilha ? "trail" : "maratona"));
         // Apresenta a situação por extenso e destaca as competições abertas.
         const status = elemento("span", nomeSituacao(prova.situacao), "status " + (prova.situacao === "ABERTA" ? "aberta" : "outra"));
         // Mostra o total de atletas inscritos em relação ao limite de participantes.
@@ -124,12 +122,12 @@ export function prepararFormularioCompeticao(controller, atualizar) {
             }
             const [data, hora = "00:00"] = prova.dataHora.split(" ");
             campos.dataHora.value = dataISO(data) + "T" + hora;
-            campos.modalidade.value = prova instanceof TrailRunning ? modalidadeTrail : "Maratona";
+            campos.modalidade.value = prova.tipo === "TRAIL RUNNING" ? modalidadeTrail : "Maratona";
             for (const opcao of campos.situacao.options) {
                 if (situacoes[opcao.value] === prova.situacao) campos.situacao.value = opcao.value;
             }
             // Para Trail Running, também carrega os dados específicos e os pontos de checagem.
-            if (prova instanceof TrailRunning) {
+            if (prova.tipo === "TRAIL RUNNING") {
                 campos.intensidade.value = prova.intensidade;
                 campos.diferencaAltitudeM.value = prova.diferencaAltitudeM;
                 campos.provaRegularidade.checked = prova.provaRegularidade;
@@ -149,7 +147,7 @@ export function prepararFormularioCompeticao(controller, atualizar) {
         const nome = campos.nome.value.trim();
         const local = campos.local.value.trim();
         const percurso = campos.percurso.value.trim();
-        const existente = controller.buscarCompeticao(nome);
+        const existente = controller.consultarCompeticao(nome);
         // Verifica campos obrigatórios e impede que duas competições tenham o mesmo nome.
         if (!nome) {
             erroCampo(campos.nome, "Preencha o nome.");
@@ -157,7 +155,7 @@ export function prepararFormularioCompeticao(controller, atualizar) {
             erroCampo(campos.local, "Preencha o local.");
         } else if (!percurso) {
             erroCampo(campos.percurso, "Preencha o percurso.");
-        } else if (existente && existente !== provaEmEdicao) {
+        } else if (existente && existente.nome !== provaEmEdicao?.nome) {
             erroCampo(campos.nome, "Já existe uma competição com esse nome.");
         } else {
             // Converte data, hora e valores numéricos para os formatos esperados pelo modelo.
@@ -191,27 +189,30 @@ export function prepararFormularioCompeticao(controller, atualizar) {
                 const intensidade = Number(campos.intensidade.value);
                 const provaRegularidade = campos.provaRegularidade.checked;
                 const diferencaAltitudeM = campos.diferencaAltitudeM.valueAsNumber;
-                let prova = provaEmEdicao;
-                // Edita o registro existente ou instancia o modelo adequado para um novo cadastro.
+                const dados = { nome, dataHora, local, percurso, distanciaKm, limiteParticipantes, valorInscricao,
+                    tipo: trail ? "TRAIL RUNNING" : "MARATONA" };
+                if (trail) {
+                    dados.pontoDeChecagem = pontoDeChecagem;
+                    dados.intensidade = intensidade;
+                    dados.provaRegularidade = provaRegularidade;
+                    dados.diferencaAltitudeM = diferencaAltitudeM;
+                }
+
+                let nomeAtual = nome;
                 if (provaEmEdicao) {
-                    const alteracoes = { nome, dataHora, local, percurso, distanciaKm, limiteParticipantes, valorInscricao,
-                        situacao: situacoes[campos.situacao.value] };
-                    if (trail) Object.assign(alteracoes, { pontoDeChecagem, intensidade, provaRegularidade, diferencaAltitudeM });
-                    const mudou = controller.editarCompeticao(provaEmEdicao.nome, alteracoes);
+                    dados.situacao = situacoes[campos.situacao.value];
+                    const mudou = controller.editarCompeticao(provaEmEdicao.nome, dados);
                     avisar(mudou ? "Competição atualizada." : "");
+                    if (!mudou) nomeAtual = provaEmEdicao.nome;
                 } else {
-                    if (trail) {
-                        prova = new TrailRunning(nome, dataHora, local, distanciaKm, percurso, limiteParticipantes,
-                            valorInscricao, intensidade, provaRegularidade, pontoDeChecagem, diferencaAltitudeM);
-                    } else {
-                        prova = new Maratona(nome, dataHora, local, distanciaKm, percurso, limiteParticipantes, valorInscricao);
+                    if (!controller.cadastrarCompeticao(dados)) {
+                        avisar("Verifique os dados da competição.", true);
+                        return;
                     }
-                    controller.cadastrarCompeticao(prova);
                     avisar("Competição cadastrada.");
                 }
-                // Fecha o diálogo e solicita à tela que atualize as informações exibidas.
                 dialogo.close();
-                atualizar(prova);
+                atualizar(nomeAtual);
             }
         }
     });
@@ -238,9 +239,9 @@ export function iniciarCompeticoes(controller) {
     // Filtra os dados atuais e redesenha a tabela com os resultados encontrados.
     function atualizar() {
         const provas = [];
-        for (const prova of controller.competicoes) {
+        for (const prova of controller.listarCompeticoes()) {
             const correspondeBusca = prova.nome.includes(busca.value.trim().toUpperCase());
-            const correspondeModalidade = !modalidade.value || prova.obterModalidade() === modalidade.value.toUpperCase();
+            const correspondeModalidade = !modalidade.value || prova.tipo === modalidade.value.toUpperCase();
             const correspondeSituacao = !situacao.value || prova.situacao === situacoes[situacao.value];
             if (correspondeBusca && correspondeModalidade && correspondeSituacao) {
                 provas.push(prova);
@@ -260,7 +261,7 @@ export function iniciarCompeticoes(controller) {
 export function iniciarDetalhes(controller) {
     // Obtém o nome passado na query string e procura a competição correspondente.
     const nome = new URLSearchParams(location.search).get("nome");
-    const prova = controller.buscarCompeticao(nome);
+    let prova = controller.consultarCompeticao(nome);
     const cabecalho = buscar("#cabecalho-detalhes");
     const destino = buscar("#dados-detalhes");
     if (!prova) {
@@ -277,27 +278,25 @@ export function iniciarDetalhes(controller) {
         let botaoInscricao;
 
         // Reutiliza o formulário de edição e atualiza os detalhes após salvar as alterações.
-        const abrirEdicao = prepararFormularioCompeticao(controller, () => {
+        const abrirEdicao = prepararFormularioCompeticao(controller, nomeAtual => {
+            atualizar(nomeAtual);
             history.replaceState(null, "", linkDetalhes(prova).href);
-            atualizar();
         });
 
         // Prepara o diálogo de inscrição e lista atletas aptos que ainda não estão inscritos.
         function abrirInscricao() {
-            const modalidade = prova.obterModalidade();
+            const modalidade = prova.tipo;
             let mensagem = "";
             seletorAtleta.replaceChildren(new Option("Selecione um atleta", ""));
 
             // Verifica se a prova está aberta e ainda tem vagas antes de oferecer inscrição.
             if (prova.situacao !== "ABERTA") {
                 mensagem = "As inscrições estão fechadas para esta competição.";
-            } else if (!prova.temVagaDisponivel()) {
+            } else if (prova.quantidadeAtletas >= prova.limiteParticipantes) {
                 mensagem = "Todas as vagas desta competição estão ocupadas.";
             } else {
-                for (const atleta of controller.atletas) {
-                    if (atleta.praticaModalidade(modalidade) && !prova.procurarAtleta(atleta.cpf)) {
-                        seletorAtleta.add(new Option(atleta.nome + " · " + atleta.cpf, atleta.cpf));
-                    }
+                for (const atleta of controller.listarCandidatos(prova.nome)) {
+                    seletorAtleta.add(new Option(atleta.nome + " · " + atleta.cpf, atleta.cpf));
                 }
                 if (seletorAtleta.options.length === 1) {
                     mensagem = "Nenhum atleta de " + nomeModalidade(modalidade) + " está disponível para inscrição nesta prova.";
@@ -329,7 +328,8 @@ export function iniciarDetalhes(controller) {
         });
 
         // Reconstrói o cabeçalho, os dados da prova e a lista atual de participantes.
-        function atualizar() {
+        function atualizar(nomeAtual = prova.nome) {
+            prova = controller.consultarCompeticao(nomeAtual);
             const titulo = elemento("h1", prova.nome);
             titulo.id = "titulo-detalhes";
             const acoes = elemento("div", undefined, "acoes");
@@ -346,13 +346,13 @@ export function iniciarDetalhes(controller) {
             cabecalho.replaceChildren(titulo, acoes);
             // Reúne os dados gerais que serão apresentados na ficha da competição.
             const dados = [
-                ["Modalidade", nomeModalidade(prova.obterModalidade())], ["Situação", nomeSituacao(prova.situacao)],
+                ["Modalidade", nomeModalidade(prova.tipo)], ["Situação", nomeSituacao(prova.situacao)],
                 ["Data e hora", prova.dataHora], ["Local", prova.local], ["Percurso", prova.percurso],
                 ["Distância", prova.distanciaKm + " km"], ["Vagas ocupadas", prova.quantidadeAtletas + " / " + prova.limiteParticipantes],
                 ["Inscrição", prova.valorInscricao.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })]
             ];
             // Inclui na ficha os atributos exclusivos de Trail Running.
-            if (prova instanceof TrailRunning) {
+            if (prova.tipo === "TRAIL RUNNING") {
                 dados.push(["Intensidade", prova.intensidade], ["Diferença de altitude", prova.diferencaAltitudeM + " m"],
                     ["Regularidade", prova.provaRegularidade ? "Sim" : "Não"], ["Pontos de checagem", prova.pontoDeChecagem]);
             }

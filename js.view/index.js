@@ -66,8 +66,8 @@ function distribuicao(titulo, descricao, unidade, totais) {
 function iniciarPainel(controller) {
     function atualizar() {
         // Lê os dados atuais do controlador e prepara os totais do painel.
-        const atletas = controller.atletas;
-        const provas = controller.competicoes;
+        const atletas = controller.listarAtletas();
+        const provas = controller.listarCompeticoes();
         const proximas = [];
         let abertas = 0;
         let participacoes = 0;
@@ -95,7 +95,7 @@ function iniciarPainel(controller) {
         listarProvas(buscar("#proximas"), agenda);
         buscar("#distribuicoes").replaceChildren(
             distribuicao("Distribuição por modalidade", "Competições cadastradas", "provas",
-                agrupar(provas, prova => prova.obterModalidade())),
+                agrupar(provas, prova => prova.tipo)),
             distribuicao("Distribuição de atletas por modalidade", "Atletas cadastrados", "atletas",
                 agrupar(atletas, atleta => atleta.modalidade))
         );
@@ -110,7 +110,7 @@ function iniciarRelatorios(controller) {
     const seletor = buscar("#competicao-relatorio");
     const conteudo = buscar("#conteudo-relatorio");
     // Preenche as opções do seletor com as competições cadastradas.
-    adicionarOpcoes(seletor, controller.competicoes, "prova:");
+    adicionarOpcoes(seletor, controller.listarCompeticoes(), "prova:");
 
     function atualizar() {
         // Limpa a exibição anterior antes de montar o relatório selecionado.
@@ -119,7 +119,7 @@ function iniciarRelatorios(controller) {
             // Monta uma linha por competição e soma todas as inscrições.
             const linhas = [];
             let totalInscritos = 0;
-            for (const prova of controller.competicoes) {
+            for (const prova of controller.listarCompeticoes()) {
                 linhas.push([linkDetalhes(prova), prova.quantidadeAtletas]);
                 totalInscritos += prova.quantidadeAtletas;
             }
@@ -133,11 +133,11 @@ function iniciarRelatorios(controller) {
             conteudo.append(lista);
         } else if (seletor.value.startsWith("prova:")) {
             // Localiza a competição escolhida e apresenta seus dados em formato de ficha.
-            const prova = controller.buscarCompeticao(seletor.value.slice(6));
+            const prova = controller.consultarCompeticao(seletor.value.slice(6));
             const dados = elemento("dl", undefined, "ficha-relatorio");
             ficha(dados, [
                 ["Nome", prova.nome],
-                ["Tipo", nomeModalidade(prova.obterModalidade())],
+                ["Tipo", nomeModalidade(prova.tipo)],
                 ["Data", prova.dataHora.split(" ")[0]],
                 ["Distância", prova.distanciaKm.toLocaleString("pt-BR") + " km"],
                 ["Atletas inscritos", String(prova.quantidadeAtletas)],
@@ -165,16 +165,35 @@ for (const botao of document.querySelectorAll("[data-fechar]")) {
     botao.addEventListener("click", () => botao.closest("dialog").close());
 }
 
-// Cria o controlador, carrega os dados e inicializa a tela indicada no documento.
-const controller = new Controller();
-try {
-    // Inicia os dados e escolhe a função de inicialização conforme a página atual.
-    controller.iniciar();
-    const paginas = { inicio: iniciarPainel, atletas: iniciarAtletas, competicoes: iniciarCompeticoes,
-        detalhes: iniciarDetalhes, relatorios: iniciarRelatorios };
-    paginas[document.body.dataset.pagina](controller);
-} catch (erro) {
-    // Informa o usuário se a inicialização falhar e registra o erro para diagnóstico.
-    avisar("Não foi possível carregar os dados do sistema.", true);
-    console.error(erro);
+async function iniciarPagina() {
+    const controller = new Controller();
+    try {
+        await controller.iniciar();
+    } catch (erro) {
+        avisar("Não foi possível carregar os dados do sistema.", true);
+        console.error(erro);
+        return;
+    }
+
+    switch (document.body.dataset.pagina) {
+        case "inicio":
+            iniciarPainel(controller);
+            break;
+        case "atletas":
+            iniciarAtletas(controller);
+            break;
+        case "competicoes":
+            iniciarCompeticoes(controller);
+            break;
+        case "detalhes":
+            iniciarDetalhes(controller);
+            break;
+        case "relatorios":
+            iniciarRelatorios(controller);
+            break;
+        default:
+            avisar("Página desconhecida.", true);
+    }
 }
+
+iniciarPagina();

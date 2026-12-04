@@ -11,14 +11,21 @@ export class Atleta {
 
     // Cria um atleta e guarda seus dados. O contato de emergência é opcional.
     constructor(cpf, nome, dataNasc, modalidade, comorbidades, tipoSanguineo, contato, contatoEmergencia = "") {
-        this.#cpf = cpf; //formato XXX.XXX.XXX-XX
-        this.#nome = nome.toUpperCase();
-        this.#dataNasc = dataNasc; //formato DD/MM/AAAA
-        this.#modalidade = modalidade.toUpperCase(); //MARATONA ou TRAIL RUNNING
-        this.#comorbidades = comorbidades;
-        this.#tipoSanguineo = tipoSanguineo.toUpperCase();
-        this.#contato = contato; //formato (XX)XXXXX-XXXX
-        this.#contatoEmergencia = contatoEmergencia; //opcional, mesmo formato do contato
+        this.#cpf = cpf;
+        this.nome = nome;
+        this.dataNasc = dataNasc;
+        this.modalidade = modalidade;
+        this.comorbidades = comorbidades;
+        this.tipoSanguineo = tipoSanguineo;
+        this.contato = contato;
+        this.contatoEmergencia = contatoEmergencia;
+
+        if (typeof this.#cpf !== "string" || !this.#cpf.trim() || this.#nome === undefined ||
+            this.#dataNasc === undefined || this.#modalidade === undefined ||
+            this.#comorbidades === undefined || this.#tipoSanguineo === undefined ||
+            this.#contato === undefined || this.#contatoEmergencia === undefined) {
+            throw new RangeError("Dados do atleta inválidos.");
+        }
     }
 
     get cpf() {
@@ -32,7 +39,7 @@ export class Atleta {
 
     // Atualiza o nome apenas se o valor não for undefined nem uma string vazia.
     set nome(_nome) {
-        if (_nome != undefined && _nome != "")
+        if (typeof _nome === "string" && _nome.trim())
             this.#nome = _nome.toUpperCase();
     }
 
@@ -43,7 +50,7 @@ export class Atleta {
 
     // Atualiza a data somente se tiver 10 caracteres, conforme o formato DD/MM/AAAA.
     set dataNasc(_dataNasc) {
-        if (_dataNasc.length == 10)
+        if (typeof _dataNasc === "string" && _dataNasc.length === 10)
             this.#dataNasc = _dataNasc;
     }
 
@@ -54,7 +61,7 @@ export class Atleta {
 
     // Atualiza a modalidade se o valor não for undefined nem vazio
     set modalidade(_modalidade) {
-        if (_modalidade != undefined && _modalidade != "")
+        if (typeof _modalidade === "string" && _modalidade.trim())
             this.#modalidade = _modalidade.toUpperCase();
     }
 
@@ -65,7 +72,7 @@ export class Atleta {
 
     // Atualiza as comorbidades somente quando o valor não for undefined nem vazio.
     set comorbidades(_comorbidades) {
-        if (_comorbidades != undefined && _comorbidades != "")
+        if (typeof _comorbidades === "string" && _comorbidades.trim())
             this.#comorbidades = _comorbidades;
     }
 
@@ -76,7 +83,7 @@ export class Atleta {
 
     // Aceita e salva apenas um dos tipos sanguíneos listados
     set tipoSanguineo(_tipoSanguineo) {
-        if (["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].includes(_tipoSanguineo.toUpperCase()))
+        if (typeof _tipoSanguineo === "string" && ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].includes(_tipoSanguineo.toUpperCase()))
             this.#tipoSanguineo = _tipoSanguineo.toUpperCase();
     }
 
@@ -87,7 +94,7 @@ export class Atleta {
 
     // Atualiza o contato se não estiver em branco e tiver no máximo 40 caracteres.
     set contato(_contato) {
-        if (_contato.trim() && _contato.length <= 40)
+        if (typeof _contato === "string" && _contato.trim() && _contato.length <= 40)
             this.#contato = _contato;
     }
 
@@ -98,7 +105,7 @@ export class Atleta {
 
     // Atualiza o contato de emergência se tiver no máximo 60 caracteres.
     set contatoEmergencia(_contatoEmergencia) {
-        if (_contatoEmergencia.length <= 60)
+        if (typeof _contatoEmergencia === "string" && _contatoEmergencia.length <= 60)
             this.#contatoEmergencia = _contatoEmergencia;
     }
 

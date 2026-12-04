@@ -1,4 +1,4 @@
-# 🏁 Gestão de Corridas
+# Gestão de Corridas
 
 ### Da organização à linha de chegada.
 
@@ -8,7 +8,7 @@ O **Gestão de Corridas** nasceu com a proposta de tornar a organização de eve
 
 ---
 
-## 🎯 Sobre o projeto
+## Sobre o projeto
 
 Organizar uma competição esportiva envolve muito mais do que definir uma data e uma modalidade. É necessário administrar atletas, inscrições, informações dos eventos e acompanhar diferentes indicadores.
 
@@ -16,42 +16,42 @@ Pensando nisso, desenvolvemos o Gestão de Corridas: um sistema voltado à centr
 
 O projeto foi desenvolvido como parte de um **Trabalho Interdisciplinar**, colocando em prática conhecimentos de desenvolvimento web, programação, modelagem e organização de sistemas.
 
-## ✨ Funcionalidades
+## Funcionalidades
 
 O sistema foi estruturado em diferentes áreas para facilitar a navegação e a administração das competições.
 
-### 📊 Visão geral
+### Visão geral
 - Painel com indicadores e informações relevantes.
 - Visualização de dados gerais das competições.
 - Gráficos para facilitar a interpretação das informações.
 - Distribuição de atletas por modalidade.
 
-### 🏃 Gestão de atletas
+### Gestão de atletas
 - Cadastro e organização de atletas.
 - Consulta das informações cadastradas.
 - Edição e gerenciamento dos registros.
 - Acompanhamento do histórico dos atletas.
 
-### 🏆 Competições
+### Competições
 - Criação e gerenciamento de competições.
 - Organização por modalidades esportivas.
 - Configuração de informações específicas de cada evento.
 - Suporte a diferentes modalidades, incluindo corrida de rua e trail running.
 
-### 📈 Relatórios
+### Relatórios
 - Consulta de informações gerais.
 - Visualização de dados por competição.
 - Acompanhamento de inscrições e capacidade de participantes.
 - Indicadores financeiros e status das competições.
 
-## 🖥️ Interface do sistema
+## Interface do sistema
 
 A interface foi pensada para oferecer uma experiência simples e intuitiva, com navegação organizada e informações apresentadas de maneira visual.
 
 O objetivo é permitir que o organizador encontre rapidamente o que precisa, sem depender de várias ferramentas diferentes para administrar seus eventos.
 
 
-## 🛠️ Tecnologias utilizadas
+## Tecnologias utilizadas
 
 | Tecnologia | Aplicação |
 |---|---|
@@ -60,12 +60,13 @@ O objetivo é permitir que o organizador encontre rapidamente o que precisa, sem
 | JavaScript | Lógica e interatividade |
 | Draw.io | Modelagem e documentação visual |
 
-## 📁 Organização do projeto
+## Organização do projeto
 
 ```text
 TrabalhoInterdisciplinar/
 │
 ├── controller/       # Controladores
+├── dados/            # Competições de exemplo
 ├── icones/           # Ícones e recursos visuais
 ├── js.model/         # Modelos e estruturas de dados
 ├── js.view/          # Elementos de visualização
@@ -80,7 +81,7 @@ TrabalhoInterdisciplinar/
 └── README.md         # Documentação
 ```
 
-## 🚀 Como executar
+## Como executar
 
 1. Clone o repositório:
 
@@ -94,9 +95,15 @@ TrabalhoInterdisciplinar/
    cd TrabalhoInterdisciplinar
    ```
 
-3. Abra o arquivo `index.html` em seu navegador.
+3. Inicie um servidor local para que a página possa carregar os exemplos em JSON:
 
-## 💡 Propósito
+   ```bash
+   python3 -m http.server 8000
+   ```
+
+4. Abra http://localhost:8000 no navegador.
+
+## Propósito
 
 Mais do que desenvolver uma aplicação web, este projeto representa a aplicação prática de conhecimentos adquiridos durante a formação acadêmica, envolvendo planejamento, estruturação, desenvolvimento e organização de uma solução tecnológica.
 

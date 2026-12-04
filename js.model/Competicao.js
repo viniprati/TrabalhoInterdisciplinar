@@ -15,15 +15,22 @@ export class Competicao {
 
     // Inicializa os dados da competição e cria sua lista de atletas vazia.
     constructor(nome, dataHora, local, distanciaKm, percurso, limiteParticipantes, valorInscricao, situacao = "ABERTA") {
-        this.#nome = nome.toUpperCase();
-        this.#dataHora = dataHora; //formato DD/MM/AAAA HH:MM
-        this.#local = local.toUpperCase();
-        this.#distanciaKm = Number(distanciaKm);
-        this.#percurso = percurso;
-        this.#limiteParticipantes = Number(limiteParticipantes);
-        this.#valorInscricao = Number(valorInscricao);
-        this.#situacao = situacao; // Estado inicial da competição.
-        this.#lstAtletas = []; // Referências aos objetos Atleta inscritos.
+        this.#lstAtletas = [];
+        this.nome = nome;
+        this.dataHora = dataHora;
+        this.local = local;
+        this.distanciaKm = distanciaKm;
+        this.percurso = percurso;
+        this.limiteParticipantes = limiteParticipantes;
+        this.valorInscricao = valorInscricao;
+        this.situacao = situacao;
+
+        if (this.#nome === undefined || this.#dataHora === undefined || this.#local === undefined ||
+            this.#distanciaKm === undefined || this.#percurso === undefined ||
+            this.#limiteParticipantes === undefined || this.#valorInscricao === undefined ||
+            this.#situacao === undefined) {
+            throw new RangeError("Dados da competição inválidos.");
+        }
     }
 
     // Retorna o nome da competição.
@@ -33,7 +40,7 @@ export class Competicao {
 
     // Atualiza o nome em maiúsculas se o valor não for nulo nem vazio.
     set nome(_nome) {
-        if (_nome != undefined && _nome != "")
+        if (typeof _nome === "string" && _nome.trim())
             this.#nome = _nome.toUpperCase();
     }
 
@@ -44,7 +51,7 @@ export class Competicao {
 
     // Atualiza a data e hora quando o texto tem 16 caracteres.
     set dataHora(_dataHora) {
-        if (_dataHora.length == 16) //formato DD/MM/AAAA HH:MM
+        if (typeof _dataHora === "string" && _dataHora.length === 16) //formato DD/MM/AAAA HH:MM
             this.#dataHora = _dataHora;
     }
 
@@ -55,7 +62,7 @@ export class Competicao {
 
     // Atualiza o local se o valor não for nulo nem vazio.
     set local(_local) {
-        if (_local != undefined && _local != "")
+        if (typeof _local === "string" && _local.trim())
             this.#local = _local.toUpperCase();
     }
 
@@ -76,7 +83,7 @@ export class Competicao {
 
     // Atualiza o percurso se o valor não for nulo nem vazio.
     set percurso(_percurso) {
-        if (_percurso != undefined && _percurso != "")
+        if (typeof _percurso === "string" && _percurso.trim())
             this.#percurso = _percurso;
     }
 

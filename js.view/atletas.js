@@ -1,4 +1,3 @@
-import { Atleta } from "../js.model/Atleta.js";
 import { adicionarOpcoes, avisar, botao, buscar, dataBR, dataISO, elemento, erroCampo, ficha, nomeModalidade } from "./interface.js";
 
 export function iniciarAtletas(controller) {
@@ -15,7 +14,7 @@ export function iniciarAtletas(controller) {
     let atletaEmEdicao = null;
 
     // Adiciona ao filtro as competições disponíveis no sistema.
-    adicionarOpcoes(competicao, controller.competicoes);
+    adicionarOpcoes(competicao, controller.listarCompeticoes());
 
     // Abre o formulário vazio para cadastro ou preenchido com os dados para edição.
     function abrir(atleta = null) {
@@ -44,13 +43,13 @@ export function iniciarAtletas(controller) {
         // Remove os resultados antigos antes de inserir os atuais.
         corpo.replaceChildren();
         const termo = pesquisa.value.trim().toUpperCase();
-        const prova = controller.buscarCompeticao(competicao.value);
+        const prova = controller.consultarCompeticao(competicao.value);
         // Percorre todos os atletas e verifica busca, modalidade e competição.
-        for (const atleta of controller.atletas) {
+        for (const atleta of controller.listarAtletas()) {
             const cpf = atleta.cpf.replace(/\D/g, ""); // Remove tudo que não é dígito do CPF para comparar só os números.
             const correspondeBusca = !termo || atleta.nome.includes(termo) || atleta.cpf.includes(termo) || cpf.includes(termo);
             const correspondeModalidade = !modalidade.value || atleta.modalidade === modalidade.value.toUpperCase();
-            const correspondeProva = !prova || prova.procurarAtleta(atleta.cpf);
+            const correspondeProva = !prova || prova.lstAtletas.some(inscrito => inscrito.cpf === atleta.cpf);
 
             if (correspondeBusca && correspondeModalidade && correspondeProva) {
                 // Cria uma linha com os dados resumidos do atleta.
@@ -122,24 +121,14 @@ export function iniciarAtletas(controller) {
                 avisar(mudou ? "Atleta atualizado." : "");
                 concluiu = true;
             } else {
-                // No cadastro, procura um CPF já utilizado antes de criar o atleta.
                 const cpf = campos.cpf.value;
-                let cpfDuplicado = false;
-                const atletas = controller.atletas;
-                for (let i = 0; i < atletas.length && !cpfDuplicado; i++) {
-                    const atleta = atletas[i];
-                    if (atleta.cpf.replace(/\D/g, "") === cpf) {
-                        cpfDuplicado = true;
-                    }
-                }
-                if (cpfDuplicado) {
+                if (controller.existeAtleta(cpf)) {
                     erroCampo(campos.cpf, "Já existe um atleta com esse CPF.");
                 } else {
-                    // Cria o objeto Atleta e solicita seu cadastro ao controller.
-                    const atleta = new Atleta(cpf, nome, dataNasc, modalidade, comorbidades,
-                        tipoSanguineo, contato, contatoEmergencia);
-                    concluiu = controller.cadastrarAtleta(atleta);
-                    if (concluiu) avisar("Atleta cadastrado.");
+                    concluiu = controller.cadastrarAtleta({
+                        cpf, nome, dataNasc, modalidade, comorbidades, tipoSanguineo, contato, contatoEmergencia
+                    });
+                    avisar(concluiu ? "Atleta cadastrado." : "Verifique os dados do atleta.", !concluiu);
                 }
             }
 

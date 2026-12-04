@@ -21,16 +21,15 @@ export class TrailRunning extends Competicao {
         // Inicializa os atributos herdados da classe Competicao.
         super(nome, dataHora, local, distanciaKm, percurso, limiteParticipantes, valorInscricao, situacao);
 
-        // Define 1 como intensidade inicial, caso o valor informado não seja válido.
-        this.#intensidade = 1;
-        this.intensidade = Number(intensidade); //passa pelo setter para validar (1 a 5)
-        this.#provaRegularidade = provaRegularidade === true;
+        this.intensidade = intensidade;
+        this.provaRegularidade = provaRegularidade;
+        this.pontoDeChecagem = pontoDeChecagem;
+        this.diferencaAltitudeM = diferencaAltitudeM;
 
-        // Guarda os pontos de passagem na ordem em que devem ser percorridos.
-        this.#pontoDeChecagem = pontoDeChecagem;
-
-        // Converte a diferença de altitude informada para número.
-        this.#diferencaAltitudeM = Number(diferencaAltitudeM);
+        if (this.#intensidade === undefined || this.#provaRegularidade === undefined ||
+            this.#pontoDeChecagem === undefined || this.#diferencaAltitudeM === undefined) {
+            throw new RangeError("Dados de Trail Running inválidos.");
+        }
     }
 
     // Permite consultar a intensidade atual da corrida.
@@ -61,7 +60,7 @@ export class TrailRunning extends Competicao {
 
     // Permite alterar os pontos de checagem quando um valor válido é informado.
     set pontoDeChecagem(_pontoDeChecagem) {
-        if (_pontoDeChecagem != undefined)
+        if (typeof _pontoDeChecagem === "string")
             this.#pontoDeChecagem = _pontoDeChecagem;
     }
 
